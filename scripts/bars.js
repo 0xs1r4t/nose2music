@@ -26,5 +26,3 @@ class Bar {
       this.note = 0;
    }
 }
-
-export default Bar;

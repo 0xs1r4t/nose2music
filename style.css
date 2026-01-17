@@ -26,12 +26,13 @@ body {
    /* background-image: linear-gradient(to left, hotpink, lightpink); */
    background: var(--bg);
    color: #fff;
-   font-size: 1.25em;
+   /* font-size: 1.25em; */
    /* filter: hue-rotate(-90deg); */
 }
 
 .p5Canvas {
    z-index: 3;
+   border-radius: 30px;
    border: 2px solid #fff;
    background: #fff;
    filter: saturate(1.1) brightness(0.9);
@@ -59,6 +60,7 @@ button {
    justify-content: center;
 
    max-width: 15vw;
+   min-width: 200px;
 }
 
 .info {
@@ -101,6 +103,14 @@ button {
    margin: 0;
 }
 
+.btns {
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   gap: 0;
+   width: 100%;
+}
+
 .button {
    margin-top: 5vh;
 
@@ -112,9 +122,16 @@ button {
    background: #000;
    color: inherit;
    height: 0.75em;
-   padding: 0.75em 0.75em 1.75em 0.75em;
+   padding: 0.75em 0.75em 2em 0.75em;
 
    transition: all 0.25s linear;
+
+   /* fix overflow */
+   white-space: nowrap;
+   overflow: hidden;
+   text-overflow: ellipsis;
+   min-width: 0;
+   max-width: 100%;
 }
 
 .button:hover {
@@ -126,10 +143,18 @@ button {
    filter: grayscale(1);
 }
 
-h1 {
+.playAudioBtn {
+   font-size: clamp(0.7em, 0.95em, 1em);
+   padding: 0.75em 0.5em 2em 0.5em;
+}
+
+.title {
+   font-size: 1.5em;
    background: #faf;
+   border-radius: 10px;
    color: #000;
-   padding: 0.1em 0.2em;
+   padding: 0.2em 0.4em;
+   margin-bottom: 0;
    text-align: center;
 }
 
@@ -254,10 +279,7 @@ body::-webkit-scrollbar-thumb {
 @media (max-width: 768px) {
    main {
       flex-direction: column-reverse;
-   }
-
-   .button {
-      margin-left: 0;
+      font-size: 1.25em;
    }
 
    .button > .choose {
@@ -267,7 +289,16 @@ body::-webkit-scrollbar-thumb {
    .buttons > .btns {
       margin-top: 0;
       flex-direction: row;
+      justify-content: space-evenly;
       font-size: 0.75em;
+      gap: 0.5em;
+   }
+
+   .buttons > .btns > .button {
+      padding: 1.5em 0.75em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
    }
 
    .buttons > p {
@@ -282,5 +313,6 @@ body::-webkit-scrollbar-thumb {
 
    .canvas {
       order: 1;
+      margin-top: 5vh;
    }
 }
