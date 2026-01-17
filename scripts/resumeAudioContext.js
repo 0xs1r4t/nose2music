@@ -1,13 +1,18 @@
 let audioContext;
 
 function initAudioContext() {
-    if (!audioContext) {
-        audioContext = new AudioContext();
-    } else {
-        audioContext.resume();
-    }
+   if (!audioContext) {
+      audioContext = new AudioContext();
+   } else {
+      audioContext.resume();
+   }
 }
 
-document.getElementById("playAudioBtn").addEventListener("click", function() {
-    initAudioContext();
-})
+document.addEventListener("DOMContentLoaded", function () {
+   const btn = document.querySelector(".playAudioBtn");
+   if (btn) {
+      btn.addEventListener("click", function () {
+         initAudioContext();
+      });
+   }
+});
